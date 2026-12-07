@@ -94,10 +94,7 @@ export function About() {
           <p className="about-hi">Hi, I&apos;m Uzair.</p>
           <div className="about-text">
             <p>I&apos;m a full stack AI engineer. I work in TypeScript, React, Next.js, Node.js, Python and PostgreSQL.</p>
-            <p>
-              Recent work: a B2B fuel distributor&apos;s delivery and billing system handling ~3,000 invoices a month across 100+ sites, and Indiecator, a Stripe revenue
-              analytics SaaS with ~30 connected SaaS businesses.
-            </p>
+            <p>Recent work: a B2B fuel distributor&apos;s delivery and billing system, and Indiecator, a Stripe revenue analytics SaaS.</p>
           </div>
         </div>
       </div>

@@ -55,6 +55,15 @@ describe('Home page', () => {
     expect(text).not.toContain('SaaS Businesses Connected')
   })
 
+  it('names recent work in the About paragraph without project numbers', () => {
+    const about = toText(html.match(/<section class="about"[\s\S]*?<\/section>/)![0])
+    expect(about).toContain("Recent work: a B2B fuel distributor's delivery and billing system, and Indiecator, a Stripe revenue analytics SaaS.")
+    // No counts here ("~3,000", "100+", "~30"): they stay with the entries below.
+    expect(about).not.toMatch(/~\s?\d|\d\+|\d,\d{3}/)
+    expect(about).not.toContain('invoices a month')
+    expect(about).not.toContain('connected SaaS businesses')
+  })
+
   it('has the two hero buttons', () => {
     expect(html).toMatch(/<a[^>]*href="mailto:uzair@uzairsaleem\.dev\?[^"]*"[^>]*>Let&#x27;s talk<\/a>/)
     expect(html).toMatch(/<a[^>]*href="\/uzair-saleem-resume\.pdf"[^>]*>Resume<\/a>/)
