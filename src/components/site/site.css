@@ -270,8 +270,8 @@
 
 .stats { display: grid; gap: 26px; text-align: right; }
 .stat { display: flex; flex-direction: column-reverse; }
-.stat dd { font-size: 36px; line-height: 1; color: var(--accent); white-space: nowrap; }
-.stat dt { margin-top: 6px; font-size: 15px; line-height: 1.3; color: var(--muted); }
+.stat dd { font-size: 60px; line-height: 1; color: var(--accent); white-space: nowrap; }
+.stat dt { margin-top: 8px; font-size: 15px; line-height: 1.3; color: var(--muted); }
 
 /* ---------- shared section pieces ---------- */
 
@@ -415,9 +415,11 @@
   .hero-grid { gap: 36px; }
   .hero-side { grid-template-columns: 280px; gap: 30px; }
   .portrait { width: 280px; }
-  .stats { grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 16px; text-align: left; }
-  .stat dd { font-size: 30px; }
-  .stat dt { font-size: 13px; max-width: 9ch; }
+  /* Under the photo: the number and its label on one line. */
+  .stats { display: flex; flex-wrap: wrap; gap: 14px 32px; text-align: left; }
+  .stat { flex-direction: row-reverse; justify-content: flex-end; align-items: baseline; gap: 12px; }
+  .stat dd { font-size: 44px; }
+  .stat dt { margin-top: 0; font-size: 15px; }
   .proj { grid-template-columns: minmax(0, 1fr) 300px; gap: 32px; }
 }
 
@@ -428,8 +430,6 @@
   .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 52px; }
   .hero-side { grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 40px; }
   .portrait { width: min(330px, calc(100% - 14px)); }
-  .stats { width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .stat dt { max-width: none; }
   .block { padding: 56px 0; }
   .about { padding: 40px 0; }
   .about-tag { margin-top: 48px; }
@@ -449,6 +449,6 @@
 @media (max-width: 420px) {
   .wrap { width: calc(100% - 36px); }
   .btn { padding: 0 24px; }
-  .stat dd { font-size: 26px; }
+  .stat dd { font-size: 40px; }
   .menu-cols { gap: 20px; }
 }

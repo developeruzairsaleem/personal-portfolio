@@ -4,6 +4,7 @@ import { HIRE_HREF } from "@/app/service-contact";
 import { EMAIL, GithubIcon, LINKS, LinkedinIcon } from "@/app/site-chrome";
 import { TrackedLink } from "@/app/tracked-link";
 import { Asterisk, SkillIcon } from "./skill-icon";
+import { STATS } from "./stats";
 
 // Everything about the jobs, projects and skills is read from resume-data.ts,
 // so this page, the resume page, the PDF and the Word file always agree.
@@ -22,13 +23,6 @@ function renderBold(text: string) {
 // Skill lines such as "function calling" start with a capital on this page.
 // These two are product names that are written in lower case.
 const LOWERCASE_NAMES = new Set(["n8n", "pytest"]);
-
-// Three figures from the resume, shown beside the photo.
-const STATS = [
-  { value: "4", label: "Years of Experience" },
-  { value: "~3,000", label: "Invoices Handled a Month" },
-  { value: "~30", label: "SaaS Businesses Connected" },
-];
 
 // A real screenshot for each project, keyed by the project's name in resume-data.ts.
 const SHOTS: Record<string, { src: string; width: number; height: number; alt: string }> = {

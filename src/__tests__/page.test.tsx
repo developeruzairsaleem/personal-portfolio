@@ -5,6 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import Home from '../app/page'
 import Resume from '../app/resume/Resume'
 import { TITLE_LINES, plainDates } from '../components/site/sections'
+import { STATS } from '../components/site/stats'
 import { EXPERIENCE, HEADLINE, NAME, PROJECTS, SKILLS } from '../app/resume/resume-data'
 
 jest.mock('@vercel/analytics', () => ({ track: jest.fn() }))
@@ -41,13 +42,17 @@ describe('Home page', () => {
     expect(text).toContain(NAME)
   })
 
-  it('opens with the short introduction, the photo and three figures', () => {
+  it('opens with the short introduction, the photo and one figure about him', () => {
     expect(text).toContain("Hi! I'm Uzair . A Full Stack AI Engineer with 4 years of experience, based in Islamabad and working US hours.")
     expect(text).toContain('Open to remote roles')
     expect(html).toMatch(/<img[^>]*alt="Uzair Saleem"/)
-    for (const figure of ['Years of Experience', '~3,000', 'Invoices Handled a Month', '~30', 'SaaS Businesses Connected']) {
-      expect(text).toContain(figure)
-    }
+    // Beside the photo: years of experience only. Numbers that belong to one
+    // project stay in the Experience and Projects sections.
+    expect(STATS).toEqual([{ value: '4', label: 'Years of Experience' }])
+    const figures = html.match(/<dl class="stats">[\s\S]*?<\/dl>/)![0]
+    expect(toText(figures).trim()).toBe('Years of Experience 4')
+    expect(text).not.toContain('Invoices Handled a Month')
+    expect(text).not.toContain('SaaS Businesses Connected')
   })
 
   it('has the two hero buttons', () => {
