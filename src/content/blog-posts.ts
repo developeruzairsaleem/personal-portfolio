@@ -1,3 +1,4 @@
+// Not shown on the site at the moment (2026-12-06). Kept for when writing comes back.
 export type Post = {
   slug: string;
   title: string;
@@ -11,9 +12,9 @@ export type Post = {
 export const posts: Post[] = [
   {
     slug: "show-2-years-revenue-stripe-keeps-3-months",
-    title: "How to show 2 years of revenue when Stripe only remembers 3 months",
+    title: "How to show 2 years of revenue when Stripe only remembers 30 days",
     excerpt:
-      "I built a dashboard that promised founders 2 years of revenue history. The data source it relied on only kept the last 3 months. This is the story of that contradiction, told so it makes sense whether or not you write code.",
+      "I built a dashboard that promised founders 2 years of revenue history. The data source it relied on only kept the last 30 days. This is the story of that contradiction, told so it makes sense whether or not you write code.",
     date: "May 2026",
     readTime: "8 min",
     tag: "Engineering",
@@ -24,7 +25,7 @@ export const posts: Post[] = [
 
 <p>The promise was simple: connect your account, see the last 2 years. That promise turned out to be hard to keep, for a reason almost nobody expects.</p>
 
-<p><strong>The data source I was pulling from only remembers the last 3 months.</strong> I was promising 2 years of history while reading from something with a 3-month memory. Everything that follows is how I closed that gap.</p>
+<p><strong>The data source I was pulling from only remembers the last 30 days.</strong> I was promising 2 years of history while reading from something with a 30-day memory. Everything that follows is how I closed that gap.</p>
 
 <h2>One word you need: MRR</h2>
 
@@ -40,9 +41,9 @@ export const posts: Post[] = [
 
 <h2>Week 4: the history wasn&#x2019;t there</h2>
 
-<p>Then a real customer connected an account with 2 years of activity. The system tried to walk backward through the play-by-play to reconstruct their history. Around the 3-month mark, it ran out. The older plays simply weren&#x2019;t there anymore. Stripe keeps the play-by-play for about 30 to 90 days, then drops it. Not hidden, not archived. Gone.</p>
+<p>Then a real customer connected an account with 2 years of activity. The system tried to walk backward through the play-by-play to reconstruct their history. About 30 days back, it ran out. The older plays simply weren&#x2019;t there anymore. Stripe keeps the play-by-play for about 30 days, then drops it. Not hidden, not archived. Gone.</p>
 
-<p>This is fine if you only care about right now. It is fatal if your whole product is "see your last 2 years." A play-by-play can tell you what happened this quarter. It can&#x2019;t tell you what happened last year, because last year&#x2019;s plays were thrown away.</p>
+<p>This is fine if you only care about right now. It is fatal if your whole product is "see your last 2 years." A play-by-play can tell you what happened this month. It can&#x2019;t tell you what happened last year, because last year&#x2019;s plays were thrown away.</p>
 
 <h2>The other source: the receipts</h2>
 
@@ -50,11 +51,11 @@ export const posts: Post[] = [
 
 <p>But receipts have their own blind spot. They&#x2019;re only created once a month, at billing time. Imagine a customer upgrades on the 3rd, then cancels on the 20th. The receipt at the end of the month shows the final state and quietly erases the two changes that happened in between. If you want to understand <em>why</em> revenue moved (how much came from upgrades, how much you lost to churn), that in-between detail is exactly what you need, and the receipts hide it.</p>
 
-<p>So now I had two incomplete sources. The play-by-play has every detail but only remembers 3 months. The receipts remember forever but smooth over the details.</p>
+<p>So now I had two incomplete sources. The play-by-play has every detail but only remembers 30 days. The receipts remember forever but smooth over the details.</p>
 
 <h2>The fix: use both, split by time</h2>
 
-<p>Neither source is complete alone, but their weaknesses don&#x2019;t overlap. So I used both, divided by time. For everything older than the last few months, use the receipts (they&#x2019;re all that survive back there anyway). For the recent window, use the detailed play-by-play (it still exists, and that&#x2019;s where the rich detail matters most). The dividing line sits comfortably inside the 3-month window, so the two sources overlap a little rather than leaving a gap.</p>
+<p>Neither source is complete alone, but their weaknesses don&#x2019;t overlap. So I used both, divided by time. For everything older than the last few weeks, use the receipts (they&#x2019;re all that survive back there anyway). For the recent window, use the detailed play-by-play (it still exists, and that&#x2019;s where the rich detail matters most). The dividing line sits comfortably inside the 30-day window, so the two sources overlap a little rather than leaving a gap.</p>
 
 <p>That overlap creates an obvious risk: the same change counted twice, once from a receipt and once from a play. Double-counting would make every number wrong.</p>
 
@@ -76,9 +77,9 @@ export const posts: Post[] = [
 
 <h2>What I&#x2019;d do differently, and what&#x2019;s still open</h2>
 
-<p>I&#x2019;d have found the 3-month limit before building, not in week 4 when real history started disappearing. It&#x2019;s a single fact that quietly invalidated my first design. The takeaway isn&#x2019;t "the play-by-play was a bad idea." It was right for the recent window. The takeaway is: <strong>before you build on top of any data source, find out how long it actually keeps its data.</strong> That one property decides your whole architecture.</p>
+<p>I&#x2019;d have found the 30-day limit before building, not in week 4 when real history started disappearing. It&#x2019;s a single fact that quietly invalidated my first design. The takeaway isn&#x2019;t "the play-by-play was a bad idea." It was right for the recent window. The takeaway is: <strong>before you build on top of any data source, find out how long it actually keeps its data.</strong> That one property decides your whole architecture.</p>
 
-<p>Still unsolved: the dividing line between "use receipts" and "use the play-by-play" is a fixed point right now, parked safely inside the 3-month window. It would be smarter to set it per account, based on how far back each account&#x2019;s play-by-play actually still reaches. I haven&#x2019;t needed that yet. I will, the first time an account&#x2019;s history is shorter than my fixed line assumes.</p>
+<p>Still unsolved: the dividing line between "use receipts" and "use the play-by-play" is a fixed point right now, parked safely inside the 30-day window. It would be smarter to set it per account, based on how far back each account&#x2019;s play-by-play actually still reaches. I haven&#x2019;t needed that yet. I will, the first time an account&#x2019;s history is shorter than my fixed line assumes.</p>
     `,
   },
   {

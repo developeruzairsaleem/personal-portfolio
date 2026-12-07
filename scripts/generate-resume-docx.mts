@@ -105,11 +105,15 @@ const doc = new Document({
             spacing: { before: 60 },
             children: [
               new TextRun({ text: p.name, bold: true, font: FONT, size: 21, color: INK }),
-              new TextRun({ text: "  |  ", font: FONT, size: 20, color: MUTED }),
-              new ExternalHyperlink({ link: p.link.href, children: [new TextRun({ text: p.link.label, font: FONT, size: 20, color: INK, underline: {} })] }),
+              ...(p.link
+                ? [
+                    new TextRun({ text: "  |  ", font: FONT, size: 20, color: MUTED }),
+                    new ExternalHyperlink({ link: p.link.href, children: [new TextRun({ text: p.link.label, font: FONT, size: 20, color: INK, underline: {} })] }),
+                  ]
+                : []),
             ],
           }),
-          new Paragraph({ children: runs(p.blurb) }),
+          ...p.bullets.map(bullet),
         ]),
 
         heading("Skills"),

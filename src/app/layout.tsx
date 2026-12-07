@@ -1,34 +1,27 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
+import { Anton, Roboto_Flex } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
-import "@/components/portfolio/portfolio.css";
 
-// Headlines only. Bold, a little quirky, readable at 80px and at 20px.
-const display = Bricolage_Grotesque({
-  variable: "--font-display",
+// Display type: the big title, role names, project names, buttons.
+const display = Anton({
+  variable: "--font-anton",
   subsets: ["latin"],
+  weight: "400",
   display: "swap",
 });
 
-// Body copy.
-const body = Geist({
-  variable: "--font-body",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-// Small labels, dates and tags.
-const mono = Geist_Mono({
-  variable: "--font-mono",
+// Text. A variable font, so the thin statement and the bold figures are one file.
+const text = Roboto_Flex({
+  variable: "--font-roboto-flex",
   subsets: ["latin"],
   display: "swap",
 });
 
 const SITE_URL = "https://uzairsaleem.dev";
-const TITLE = "Uzair Saleem · Full-Stack Engineer";
+const TITLE = "Uzair Saleem · Full Stack AI Engineer";
 const DESCRIPTION =
-  "Full-stack engineer open to full-time remote roles. I've shipped a billing system, a revenue analytics product and a gaming marketplace with Next.js, TypeScript, Node and Postgres. Based in Islamabad, works US hours.";
+  "Full stack AI engineer with 4 years of experience shipping AI agents, automation, SaaS products and payment systems, in teams and directly with clients. Based in Islamabad, working US hours.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -39,8 +32,9 @@ export const metadata: Metadata = {
   creator: "Uzair Saleem",
   publisher: "Uzair Saleem",
   keywords: [
-    "full-stack engineer", "remote full-stack engineer", "Next.js engineer", "Node.js engineer",
-    "TypeScript", "PostgreSQL", "Stripe integration", "Indiecator", "Diffed", "Sat-Raj", "Uzair Saleem",
+    "Full Stack AI Engineer", "applied AI engineer", "LLM integration", "AI agents", "Claude API",
+    "TypeScript", "React", "Next.js", "Node.js", "Python", "PostgreSQL", "Stripe integration",
+    "QuickBooks Desktop integration", "billing systems", "Indiecator", "Diffed.gg", "Uzair Saleem",
   ],
   alternates: { canonical: "/" },
   openGraph: {
@@ -58,18 +52,23 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b0b0c",
+  themeColor: "#212121",
+  colorScheme: "dark light",
   width: "device-width",
   initialScale: 1,
 };
+
+// Runs before the page paints, so a visitor who chose the light mode never
+// sees a dark flash. Dark is the default.
+const THEME_SCRIPT = `(function(){var t="dark";try{if(localStorage.getItem("theme")==="light")t="light"}catch(e){}document.documentElement.dataset.theme=t})()`;
 
 const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Uzair Saleem",
-  jobTitle: "Full-Stack Engineer",
+  jobTitle: "Full Stack AI Engineer",
   description:
-    "Full-stack engineer who has shipped a billing system, a revenue analytics product and a gaming marketplace.",
+    "Full stack AI engineer with 4 years of experience shipping AI agents, automation, SaaS products and payment systems.",
   url: SITE_URL,
   image: `${SITE_URL}/images/uzair-portrait-blazer.jpg`,
   email: "uzair@uzairsaleem.dev",
@@ -79,15 +78,16 @@ const personSchema = {
     "https://www.linkedin.com/in/uzair-saleem-5a399825a/",
   ],
   knowsAbout: [
-    "Next.js", "TypeScript", "Node.js", "PostgreSQL", "Stripe", "SaaS analytics",
-    "Marketplace development", "QuickBooks integrations", "n8n workflow automation",
+    "LLM integration", "AI agents", "Claude API", "TypeScript", "React", "Next.js", "Node.js", "Python",
+    "FastAPI", "PostgreSQL", "Stripe", "QuickBooks Desktop integrations", "Billing systems", "SaaS analytics",
   ],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`${display.variable} ${body.variable} ${mono.variable} antialiased`}>
+    <html lang="en" data-theme="dark" suppressHydrationWarning>
+      <body className={`${display.variable} ${text.variable} antialiased`}>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <a href="#main" className="skip-link">
           Skip to content
         </a>

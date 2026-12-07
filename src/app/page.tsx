@@ -1,16 +1,21 @@
-import { SiteShell } from "@/components/portfolio/chrome";
-import { Experience, Facts, Hero, HireCta, Stack, Work, Writing } from "@/components/portfolio/sections";
+import { About, Experience, Footer, Hero, Projects, Stack } from "@/components/site/sections";
+import { SiteNav } from "@/components/site/site-nav";
+import "@/components/site/site.css";
 
+// One page: title and photo, about, stack, experience, projects, contact.
+// Case studies and writing are out for now; their text is kept in src/content.
 export default function Home() {
   return (
-    <SiteShell>
-      <Hero />
-      <Facts />
-      <Work />
-      <Experience />
-      <Writing />
-      <Stack />
-      <HireCta />
-    </SiteShell>
+    <div className="site">
+      <SiteNav />
+      <main id="main">
+        <Hero />
+        <About />
+        <Stack />
+        <Experience />
+        <Projects />
+      </main>
+      <Footer />
+    </div>
   );
 }

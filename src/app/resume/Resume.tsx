@@ -83,13 +83,21 @@ export default function Resume() {
             <div className="r-entry-row">
               <span className="r-entry-title">
                 {p.name}
-                <span className="r-sep"> | </span>
-                <a className="r-link" href={p.link.href} target="_blank" rel="noopener noreferrer">
-                  {p.link.label}
-                </a>
+                {p.link && (
+                  <>
+                    <span className="r-sep"> | </span>
+                    <a className="r-link" href={p.link.href} target="_blank" rel="noopener noreferrer">
+                      {p.link.label}
+                    </a>
+                  </>
+                )}
               </span>
             </div>
-            <p className="r-proj-blurb">{p.blurb}</p>
+            <ul className="r-bullets">
+              {p.bullets.map((b, i) => (
+                <li key={i}>{renderBold(b)}</li>
+              ))}
+            </ul>
           </div>
         ))}
       </Section>

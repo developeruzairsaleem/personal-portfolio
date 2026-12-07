@@ -5,7 +5,7 @@ import "./resume.css";
 
 export const metadata: Metadata = {
   title: "Résumé",
-  description: "Résumé of Uzair Saleem, full-stack engineer. Next.js, TypeScript, Node and Postgres. Billing, data pipelines and marketplaces in production.",
+  description: "Resume of Uzair Saleem, Full Stack AI Engineer. 4 years of experience shipping SaaS, payments and AI products end to end.",
   robots: { index: false, follow: true },
 };
 

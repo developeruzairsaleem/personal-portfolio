@@ -1,7 +1,7 @@
 {
   "name": "personal-portfolio",
   "version": "1.0.0",
-  "description": "A modern developer portfolio template built with Next.js, Tailwind CSS, and Framer Motion",
+  "description": "Uzair Saleem's portfolio, built with Next.js, React and TypeScript",
   "author": "Uzair Saleem <uzairsaleemdev@gmail.com>",
   "license": "MIT",
   "repository": {
@@ -12,9 +12,7 @@
     "portfolio",
     "nextjs",
     "tailwindcss",
-    "framer-motion",
-    "typescript",
-    "template"
+    "typescript"
   ],
   "scripts": {
     "dev": "next dev",
@@ -28,7 +26,6 @@
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
-    "framer-motion": "^12.34.3",
     "lucide-react": "^1.14.0",
     "next": "16.1.6",
     "react": "19.2.3",

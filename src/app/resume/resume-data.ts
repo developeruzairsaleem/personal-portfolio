@@ -1,7 +1,8 @@
 // Single source of truth for the resume. Rendered to /resume (HTML), to
 // public/uzair-saleem-resume.pdf via scripts/generate-resume.mjs, and to
 // public/uzair-saleem-resume.docx via scripts/generate-resume-docx.mts.
-// The home page reads EXPERIENCE from here too. Edit here only.
+// The home page reads EXPERIENCE, PROJECTS and SKILLS from here too. Edit here only.
+// Content comes from career-fact-sheet.md. Resume version 10, 2026-12-02.
 
 export type ContactItem = { label: string; href?: string };
 
@@ -12,15 +13,13 @@ export type Experience = {
   location: string;
   dates: string;
   bullets: string[];
-  /** Home page only: one plain line, and the case study it links to. */
-  line?: string;
-  work?: string;
 };
 
 export type Project = {
   name: string;
-  link: { label: string; href: string };
-  blurb: string;
+  /** Left out when the repository is private. */
+  link?: { label: string; href: string };
+  bullets: string[];
 };
 
 export type SkillGroup = { label: string; items: string[] };
@@ -33,114 +32,117 @@ export type Education = {
 
 export const NAME = "Uzair Saleem";
 
-export const HEADLINE = "Full-Stack Engineer";
+export const HEADLINE = "Full Stack AI Engineer";
 
 export const CONTACT: ContactItem[] = [
   { label: "Islamabad, PK (works US hours)" },
   { label: "uzair@uzairsaleem.dev", href: "mailto:uzair@uzairsaleem.dev" },
   { label: "uzairsaleem.dev", href: "https://uzairsaleem.dev" },
-  { label: "linkedin.com/in/uzair-saleem", href: "https://www.linkedin.com/in/uzair-saleem-5a399825a/" },
+  { label: "linkedin.com/in/uzair-saleem-5a399825a", href: "https://www.linkedin.com/in/uzair-saleem-5a399825a/" },
   { label: "github.com/developeruzairsaleem", href: "https://github.com/developeruzairsaleem" },
   { label: "WhatsApp +92 310 5187872", href: "https://wa.me/923105187872" },
 ];
 
 export const SUMMARY =
-  "Full-stack engineer with 3 to 4 years of production experience. I have shipped a billing system for a fuel distributor, the data pipelines behind a revenue analytics product, and a gaming marketplace with payouts, using Next.js, TypeScript, Node and PostgreSQL. I work with teams in the US and Europe, on US hours from Islamabad.";
+  "Full stack AI engineer with 4 years of experience shipping AI agents, automation, SaaS products and payment systems, in teams and directly with clients. Works in TypeScript, React, Next.js, Node.js, Python and PostgreSQL.";
 
 // Bullets can mark a key result as **bold**.
+// Wording rules: see src/__tests__/resume-rules.test.ts.
 export const EXPERIENCE: Experience[] = [
   {
-    company: "Sat-Raj, Inc. (satraj.inc)",
-    href: "https://satraj.inc",
-    role: "Full-Stack Engineer, contract",
-    location: "Remote (New Jersey, US)",
-    dates: "Jan 2026 – Present",
-    line: "The billing system a fuel distributor's whole office runs on.",
-    work: "satraj",
+    company: "RocketDevs",
+    href: "https://rocketdevs.com",
+    role: "Full Stack Engineer",
+    location: "Remote (US)",
+    dates: "Sep 2025 – Present",
     bullets: [
-      "Integrated and shipped a complete billing workflow from dispatch to QuickBooks Desktop for a gasoline and diesel distributor in NJ and PA. **The whole office runs real invoices through it every day.**",
-      "Built the pricing engine from rack costs, freight, margins and NJ/PA fuel taxes. It had to match the old spreadsheet to the cent, so the math is pinned to the legacy rates in tests.",
-      "Pulled supplier prices and delivery tickets from DTN and Samsara, so nothing gets retyped into Sheets and QuickBooks. Unclear GPS stops go to an office review queue instead of being guessed.",
-      "Synced approved invoices to QuickBooks Desktop through the Web Connector with fuel and tax lines, retries and duplicate checks.",
-      "Own fixes and features in production, like repairing history after a terminal feed swapped gross and net gallons, a Top Tier additive charge and a payables view.",
+      "Shipped a B2B fuel distributor's delivery and billing system, handling **~3,000 invoices a month across 100+ sites**.",
+      "Automated invoice posting to QuickBooks Desktop, with **0 amount differences across 1,500+ invoices a month**.",
+      "Built daily fuel pricing across **16 federal and state tax rules**, emailing each customer's prices through AWS SES.",
+      "Built supplier invoice processing from PDF and email, **accurate to the cent on 500+ invoices a month**.",
+      "Cut the Next.js deliveries page payload by **87%, from 8.3 MB to 1.1 MB**.",
+      "Launched Indiecator, a Stripe revenue analytics SaaS, in 4 months, reaching **~30 connected SaaS businesses**.",
     ],
   },
   {
-    company: "Rocket Devs",
-    role: "Full-Stack Engineer",
-    location: "Remote (US / EU)",
-    dates: "Jul 2025 – Present",
-    line: "The data pipelines behind Indiecator, a revenue analytics product.",
-    work: "indiecator",
-    bullets: [
-      "Engineered data intensive ETL pipelines for Indiecator (indiecator.com) that sync years of Stripe and Paddle billing history without downtime: a **2-year backfill**, live webhooks and a nightly reconciliation, all idempotent, into multi-tenant Postgres.",
-      "Built the revenue ledger behind MRR, ARR, churn and retention from real invoices, so every number drills down to the customers behind it.",
-    ],
-  },
-  {
-    company: "Design&Desktop",
-    role: "Full-Stack Engineer",
+    company: "Design & Desktop",
+    href: "https://www.design-desktop.com/",
+    role: "Software Engineer",
     location: "Remote (Germany)",
-    dates: "Jan 2025 – Jul 2025",
-    line: "An AI reel generator, restaurant data scraping and a German B2B marketplace.",
-    work: "reels",
+    dates: "Feb 2025 – Aug 2025",
     bullets: [
-      "Built an AI integrated reel generator and shipped its n8n workflow that posts finished reels to Instagram on a schedule.",
-      "Rebuilt the in-browser video pipeline on MediaBunny. Render time went from 2–10 minutes to **about 10 seconds** per clip.",
-      "Raised restaurant-data scraping throughput by **80%** with parallel headless Chromium workers for a listings dashboard.",
-      "Shipped per-warehouse delivery pricing and checkout address validation across 12,000 postal codes for a German B2B marketplace.",
+      "Engineered an automated video export pipeline using FFmpeg for Hatcut, an AI reel editor whose user-generated videos have reached **111M+ views**.",
+      "Built an Excel price-list importer using Next.js, Supabase, and Ant Design for Fabbrika, a B2B quotation tool, automating manual width and height pricing calculations for parts.",
+      "Rebuilt buyer-seller messaging with email alerts for Werhatware, a B2B machinery marketplace with **180+ categories**, on Next.js.",
     ],
   },
   {
     company: "Apifiny",
-    role: "Full-Stack Engineer",
-    location: "Islamabad",
-    dates: "Feb 2023 – Dec 2024",
-    line: "Led the three-person team that built Diffed.gg. Built client SaaS products end to end.",
-    work: "diffed",
+    href: "https://www.linkedin.com/company/apifinytech/",
+    role: "Full Stack Developer",
+    location: "Onsite, Islamabad",
+    dates: "Mar 2023 – Jan 2025",
     bullets: [
-      "Led Diffed.gg (diffed-swart.vercel.app), a gaming coaching marketplace with checkout, live provider matching, wallets, payouts and admin tools. Shipped in **about 2 months** with a team of three.",
-      "Designed a config-driven rank engine so admins can add any game's rank system without code changes.",
-      "Owned client SaaS builds end to end: schema, API, frontend and deployment.",
+      "Built a commerce agent that lets shoppers describe what they want in plain language and returns matching products from a catalog of **10,000+**, on Google Cloud Vertex AI and BigQuery.",
+      "Cut the agent's latency by **30%** by moving it from a separate VM server to Cloud Run.",
+      "Automated lead follow-up with an n8n workflow sending about **5,000 emails a month**.",
+      "Built an n8n outreach workflow that sends a personalized Instagram message to each creator on an uploaded list of about **10,000**.",
     ],
   },
   {
     company: "Apifiny",
-    role: "Full-Stack Engineer Intern",
-    location: "Islamabad",
-    dates: "Dec 2022 – Jan 2023",
-    line: "Shipped features across several client SaaS products.",
-    bullets: [
-      "Shipped production features across several client B2B SaaS products, frontend and backend.",
-    ],
+    role: "Intern",
+    location: "Onsite, Islamabad",
+    dates: "Jan 2023 – Feb 2023",
+    bullets: ["Collaborated with senior engineers on multiple Next.js projects, delivering UI components and building REST APIs."],
   },
 ];
 
 export const PROJECTS: Project[] = [
   {
-    name: "Indiecator · revenue analytics",
-    link: { label: "indiecator.com", href: "https://indiecator.com" },
-    blurb:
-      "MRR, ARR, churn and retention for Stripe and Paddle, from a ledger tied to real invoices. Code is public on GitHub.",
+    name: "Crypto AML Investigator",
+    link: { label: "crypto-aml-investigator.vercel.app", href: "https://crypto-aml-investigator.vercel.app" },
+    bullets: [
+      "Trained a GraphSAGE GNN and tree models to flag illicit Bitcoin activity on Elliptic++ (**203k transactions, 822k wallets**).",
+      "Built a Claude API agent in Python that confirms before changing data, passing a 31-case eval with **21/21 on tool selection**.",
+    ],
   },
   {
-    name: "Diffed.gg · gaming marketplace",
-    link: { label: "diffed-swart.vercel.app", href: "https://diffed-swart.vercel.app/" },
-    blurb:
-      "Card and PayPal checkout, live chat, provider wallets and admin verification.",
+    name: "Invoicing and billing system · built at RocketDevs",
+    link: { label: "satraj.inc", href: "https://satraj.inc" },
+    bullets: [
+      "Designed the platform in Next.js and PostgreSQL with **70 data models**, integrating QuickBooks Desktop and the Samsara API.",
+      "Set up CI/CD with GitHub Actions on AWS, running **90 automated test files** before deploys, with automatic rollback.",
+    ],
+  },
+  {
+    name: "Indiecator",
+    link: { label: "indiecator.com", href: "https://indiecator.com" },
+    bullets: [
+      "Built Stripe Connect onboarding that imports **up to 5 years of billing history** for connected SaaS businesses.",
+      "Created MRR, ARR, churn and cash-flow dashboards in Next.js, reporting in **30 currencies** at daily ECB rates.",
+    ],
+  },
+  {
+    name: "Diffed.gg",
+    link: { label: "github.com/developeruzairsaleem/diffedgg", href: "https://github.com/developeruzairsaleem/diffedgg" },
+    bullets: [
+      "Built and shipped a production gaming-services marketplace in Next.js and PostgreSQL, supporting live customer orders, checkout flows, and order fulfillment.",
+      "Implemented Stripe checkout, order chat on Socket.IO and the admin panel, deployed on Vercel.",
+    ],
   },
 ];
 
 export const SKILLS: SkillGroup[] = [
-  { label: "Languages", items: ["TypeScript", "JavaScript", "SQL", "Python"] },
-  { label: "Frameworks", items: ["Next.js", "React", "Node.js", "Express", "Socket.IO"] },
-  { label: "Data & infra", items: ["PostgreSQL", "Supabase", "Redis", "Prisma", "AWS", "Docker", "GitHub Actions"] },
-  { label: "Automation & AI", items: ["n8n", "LLM APIs", "Webhooks", "Remotion", "Headless Chromium"] },
-  { label: "Integrations", items: ["Stripe", "Paddle", "PayPal", "QuickBooks Desktop", "Samsara", "DTN"] },
+  { label: "AI", items: ["LLM integration (Claude API tool use, OpenAI, Gemini)", "human-in-the-loop workflows", "function calling", "RAG", "embeddings", "vector databases (pgvector, Pinecone, Chroma)", "LangChain", "LangGraph", "LLM evals", "MCP servers", "fine-tuning", "speech and image APIs"] },
+  { label: "Languages", items: ["TypeScript", "JavaScript", "Python", "SQL"] },
+  { label: "Web", items: ["React", "Next.js", "Node.js", "Express", "FastAPI", "REST APIs", "Socket.IO", "Redis and job queues"] },
+  { label: "Data and cloud", items: ["PostgreSQL", "Prisma", "Supabase", "BigQuery", "AWS (S3, SES, Lambda, Bedrock)", "Google Cloud (Cloud Run, Vertex AI)"] },
+  { label: "Tools and testing", items: ["Stripe", "n8n", "Docker", "CI/CD (GitHub Actions)", "Playwright", "Vitest", "pytest", "QuickBooks Desktop"] },
 ];
 
 export const EDUCATION: Education = {
-  degree: "BSCS (Bachelor of Computer Science)",
+  degree: "BS Artificial Intelligence (BSAI)",
   school: "SZABIST University",
   location: "Islamabad",
 };
