@@ -1,4 +1,5 @@
 import { About, Experience, Footer, Hero, Projects, Stack } from "@/components/site/sections";
+import { SiteChatLoader } from "@/components/chat/site-chat-loader";
 import { SiteNav } from "@/components/site/site-nav";
 import "@/components/site/site.css";
 
@@ -16,6 +17,7 @@ export default function Home() {
         <Projects />
       </main>
       <Footer />
+      <SiteChatLoader />
     </div>
   );
 }

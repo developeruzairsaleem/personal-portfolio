@@ -1,0 +1,17 @@
+/* The chat and its connect window take the site's own colours, in dark and light mode. */
+:root:has(.site) {
+  --aic-ink: var(--fg);
+  --aic-muted: var(--muted);
+  --aic-surface: var(--bg-light);
+  --aic-ground: var(--bg);
+  --aic-border: var(--border);
+  --aic-field-edge: var(--muted);
+  --aic-accent: var(--primary);
+  --aic-accent-ink: var(--primary-ink);
+  --aic-halo: transparent;
+  --aic-cyan-faint: transparent;
+  --aic-focus: var(--accent);
+  --aic-danger: #ff8a7a;
+  --aic-radius: 12px;
+}
+:root[data-theme="light"]:has(.site) { --aic-danger: #c4321f; }
